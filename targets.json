@@ -343,7 +343,7 @@
                 "product_name": "BETAFPV 900MHz Micro TX",
                 "lua_name": "BETAFPV 900Micro",
                 "layout_file": "BETAFPV 900 Micro.json",
-                "logo_file": "betafpv.bin",
+                "logo_file": "elrsFPV.bin",
                 "features": ["fan"],
                 "upload_methods": ["uart", "wifi"],
                 "min_version": "3.0.0",
