@@ -196,24 +196,31 @@ if __name__ == '__main__':
     parser.add_argument("--warn", "-w", action='store_true', default=False, help="Print warnings")
     args = parser.parse_args()
     warnEnabled = args.warn
-
+    # Открываем файл targets.json
     with open('targets.json') as f:
         targets = json.load(f)
 
+        # Просматриваем все .ini файлы в папке ../targets/
         for inifile in glob.iglob('../targets/*.ini'):
             with open(inifile) as ini:
                 for line in ini:
                     if line.startswith('[env:'):
+                        # Извлекаем имя прошивки из заголовка секции окружения.
+                        # Ожидается, что имя прошивки находится между '[env:' и '_via_'.
+                        # Если '_via_' отсутствует, выводим строку для отладки - 
+                        # это может означать нестандартное имя окружения.
                         try:
                             firmware_file = line[5:line.index('_via_')]
                             firmwares.add(firmware_file)
                         except ValueError:
-                            print(line)
+                            print(line) 
                             None
 
+        # Проверяем каждого производителя в targets.json
         for vendor in targets:
             validate_vendor(vendor, targets[vendor])
 
+        # Снова просматриваем .ini файлы, но уже в папке targets/
         for inifile in glob.iglob('targets/*.ini'):
             with open(inifile) as ini:
                 for line in ini:

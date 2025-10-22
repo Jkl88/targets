@@ -1,4 +1,21 @@
 {
+    "skyKraft": {
+        "name": "SKYKRAFT (АС ФПВ)",
+        "tx_900": {
+            "micro900": {
+                "product_name": "SKYKRAFT 900MHz (AS FPV) TX",
+                "lua_name": "BETAFPV 900Micro",
+                "layout_file": "BETAFPV 900 Micro.json",
+                "logo_file": "elrsSky.bin",
+                "features": ["fan"],
+                "upload_methods": ["uart", "wifi"],
+                "min_version": "3.0.0",
+                "platform": "esp32",
+                "firmware": "Unified_ESP32_900_TX",
+                "prior_target_name": "BETAFPV_900_TX_MICRO"
+            }
+        }
+    },
     "anyleaf": {
         "name": "AnyLeaf",
         "rx_2400": {
